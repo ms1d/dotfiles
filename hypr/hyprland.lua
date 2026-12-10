@@ -175,7 +175,12 @@ hl.config({
 			natural_scroll = 1
 		},
 
-		kb_file = "~/.config/hypr/gb.xkb"
+		kb_file = "~/.config/hypr/gb.xkb",
+
+		tablet = {
+			--output = "HDMI-A-1",
+			output = "eDP-1"
+		}
 	},
 })
 
