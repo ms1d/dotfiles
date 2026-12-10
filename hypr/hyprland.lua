@@ -2,7 +2,7 @@ hl.on("hyprland.start", function()
     local startup = {
         "waybar",
         "mako",
-        "hyprctl setcursor default 24 && sleep 0.6 && /home/mahad/.local/bin/my-hyprlock -i",
+        "hyprctl setcursor default 24 && sleep 0.6 && hyprlock",
         "systemctl --user start hypridle.service",
         "sh -c 'wl-paste --watch cliphist store >/dev/null 2>&1 &'",
         "playerctld daemon",
@@ -83,7 +83,7 @@ hl.monitor(presets.def)
 hl.bind("SUPER + ESCAPE", hl.dsp.exit())
 hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("kitty --override remember_window_size=no"))
 hl.bind("SUPER + SPACE" , hl.dsp.exec_cmd("fuzzel"))
-hl.bind("SUPER + L"	  , hl.dsp.exec_cmd("/home/mahad/.local/bin/my-hyprlock"))
+hl.bind("SUPER + L"	  , hl.dsp.exec_cmd("hyprlock"))
 
 for key, dir in pairs({ Left = "l", Right = "r", Up = "u", Down = "d", }) do
     hl.bind("SUPER + " .. key, hl.dsp.focus({ direction = dir }))
@@ -181,6 +181,11 @@ hl.config({
 			--output = "HDMI-A-1",
 			output = "eDP-1"
 		}
+	},
+
+	misc = {
+		session_lock_xray = true,
+		session_lock_blur = true,
 	},
 })
 
